@@ -12,8 +12,8 @@ for (const [size, z] of [[180, 3], [192, 3], [512, 8]]) {
 }
 if (process.argv[2]) {
   const n = 160, b = new Buf(n, n); b.copy(place('meadow', n, n, 108), 0, 0);
-  for (const [id, x, y, size, gear, flip] of [['prismaria', 118, 118, 0.95, null, 1], ['infernox', 50, 118, 1, null, 0], ['orbeep', 82, 148, 1.25, 'wizard', 0]]) {
+  for (const [id, x, y, size, gear, flip] of [['prismaria', 109, 121, 0.86, null, 1], ['infernox', 57, 121, 0.86, null, 0], ['orbeep', 82, 150, 1.2, 'wizard', 0]]) {
     const s = drawBeast(id, { t: 0.4, size, gear, team: '#8a4ae0', eyes: 'happy', up: 1 }); b.blit(s.buf, flip ? x - (s.buf.w - 1 - s.ox) : x - s.ox, y - s.oy, { flip });
   }
-  writeFileSync(process.argv[2], png(b, 4));
+  writeFileSync(process.argv[2], png(b, 5));
 }
